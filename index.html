@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shunbo | Project Documentation</title>
+
+<style>
+:root {
+    --navy: #142b3b;
+    --navy-light: #203e50;
+    --teal: #168b83;
+    --teal-dark: #106d68;
+    --mint: #dff4ed;
+    --coral: #f28b75;
+    --cream: #f7f8f4;
+    --white: #ffffff;
+    --text: #253746;
+    --muted: #71808c;
+    --border: #e4eae7;
+    --shadow: 0 12px 35px rgba(20,43,59,.07);
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    z-index: 1000;
+}
+
+.progress-bar {
+    width: 0;
+    height: 100%;
+    background: var(--coral);
+}
+
+/* HEADER */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247,248,244,.95);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+    max-width: 1440px;
+    margin: auto;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--navy);
+    color: var(--mint);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.brand-name {
+    color: var(--navy);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.brand-subtitle {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.topbar-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* PAGE LAYOUT */
+
+.page-layout {
+    max-width: 1440px;
+    margin: auto;
+    padding: 40px 5% 80px;
+    display: grid;
+    grid-template-columns: 235px minmax(0,1fr);
+    gap: 45px;
+    align-items: start;
+}
+
+.sidebar {
+    position: sticky;
+    top: 95px;
+}
+
+.sidebar-heading {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: .2s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    color: var(--teal-dark);
+    background: var(--mint);
+}
+
+.nav-number {
+    font-size: 10px;
+    font-weight: 800;
+    opacity: .65;
+}
+
+.sidebar-note {
+    margin-top: 30px;
+    padding: 17px;
+    border-radius: 12px;
+    background: var(--navy);
+    color: white;
+}
+
+.sidebar-note strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.sidebar-note p {
+    font-size: 11px;
+    color: #c4d4dc;
+    line-height: 1.6;
+}
+
+/* HERO */
+
+.main-content {
+    min-width: 0;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 55px;
+    border-radius: 22px;
+    background: var(--navy);
+    color: white;
+    box-shadow: var(--shadow);
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+}
+
+.hero::before {
+    width: 330px;
+    height: 330px;
+    right: -90px;
+    top: -150px;
+}
+
+.hero::after {
+    width: 230px;
+    height: 230px;
+    right: 5px;
+    top: -100px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #9ce0cf;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--coral);
+}
+
+.hero h1 {
+    font-size: clamp(38px,6vw,65px);
+    line-height: 1.08;
+    letter-spacing: -2.5px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #8fdac6;
+}
+
+.hero-description {
+    max-width: 570px;
+    color: #c5d4dc;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 30px;
+}
+
+.hero-tag {
+    padding: 7px 12px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 30px;
+    color: #d8e7e8;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* OVERVIEW */
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 14px;
+    margin: 22px 0 55px;
+}
+
+.overview-card {
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: white;
+}
+
+.overview-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.overview-card strong {
+    color: var(--navy);
+    font-size: 14px;
+}
+
+/* SECTIONS */
+
+.doc-section {
+    margin-bottom: 65px;
+    scroll-margin-top: 105px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.section-number {
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--mint);
+    color: var(--teal-dark);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: 25px;
+    line-height: 1.3;
+    letter-spacing: -.7px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.section-body {
+    padding-left: 59px;
+}
+
+.section-body > p {
+    color: #52616d;
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.content-card {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+    margin-bottom: 17px;
+}
+
+.content-card h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.content-card p {
+    color: #64727c;
+    font-size: 13px;
+}
+
+/* ROADMAP */
+
+.roadmap-container {
+    position: relative;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #dceae3;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(22,139,131,.07), transparent 25%),
+        #edf5f0;
+    overflow: hidden;
+}
+
+.roadmap-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.roadmap-header h3 {
+    color: var(--navy);
+    font-size: 14px;
+    letter-spacing: .5px;
+}
+
+.roadmap-header span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.roadmap-intro {
+    color: #71827b;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+/* The SVG road */
+
+.road-map {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.road-map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.road-base {
+    fill: none;
+    stroke: #c2ccc7;
+    stroke-width: 66;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.road-edge {
+    fill: none;
+    stroke: #8b9c94;
+    stroke-width: 70;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.road-surface {
+    fill: none;
+    stroke: #344854;
+    stroke-width: 62;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.road-marking {
+    fill: none;
+    stroke: #f5e8bb;
+    stroke-width: 3;
+    stroke-dasharray: 15 13;
+    stroke-linecap: butt;
+}
+
+.road-direction {
+    fill: #f5e8bb;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Road milestones */
+
+.road-stop {
+    position: absolute;
+    width: 116px;
+    transform: translate(-50%,-50%);
+    z-index: 5;
+    text-align: center;
+}
+
+.road-stop a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.stop-marker {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 4px solid white;
+    border-radius: 50%;
+    background: var(--teal);
+    color: white;
+    font-size: 11px;
+    font-weight: 900;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    transition: .2s ease;
+}
+
+.road-stop a:hover .stop-marker {
+    background: var(--coral);
+    transform: scale(1.2);
+}
+
+.stop-label {
+    padding: 6px 9px;
+    min-width: 104px;
+    border-radius: 8px;
+    background: white;
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.3;
+    box-shadow: 0 3px 12px rgba(0,0,0,.1);
+    transition: .2s ease;
+}
+
+.road-stop a:hover .stop-label {
+    color: var(--teal-dark);
+    transform: translateY(-2px);
+}
+
+.road-stop.active .stop-marker {
+    background: var(--coral);
+}
+
+.road-stop.active .stop-label {
+    outline: 2px solid var(--teal);
+}
+
+/*
+   Desktop map positions:
+   First row: 01 to 06
+   Second row: 07 to 11, traveling back
+*/
+
+.stop-1  { left: 8%;  top: 23%; }
+.stop-2  { left: 25%; top: 23%; }
+.stop-3  { left: 42%; top: 23%; }
+.stop-4  { left: 59%; top: 23%; }
+.stop-5  { left: 76%; top: 23%; }
+.stop-6  { left: 92%; top: 23%; }
+
+.stop-7  { left: 92%; top: 76%; }
+.stop-8  { left: 72%; top: 76%; }
+.stop-9  { left: 52%; top: 76%; }
+.stop-10 { left: 32%; top: 76%; }
+.stop-11 { left: 8%;  top: 76%; }
+
+.roadmap-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #d5e2da;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #6a7c74;
+    font-size: 10px;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--teal);
+}
+
+.legend-dot.current {
+    background: var(--coral);
+}
+
+.roadmap-instruction {
+    color: var(--teal-dark);
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+/* FEATURE CARDS */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 13px;
+}
+
+.feature-card {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: white;
+}
+
+.feature-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    background: var(--mint);
+    border-radius: 10px;
+    font-size: 17px;
+    margin-bottom: 13px;
+}
+
+.feature-card h3 {
+    color: var(--navy);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* TECHNOLOGY */
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 13px;
+}
+
+.tech-card {
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.tech-card h3 {
+    color: var(--teal-dark);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.tech-tag {
+    background: #f1f5f3;
+    color: #435663;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* DIAGRAMS */
+
+.diagram-card {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+    overflow-x: auto;
+    margin-bottom: 18px;
+}
+
+.diagram-card h3 {
+    color: var(--navy);
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.diagram-card svg {
+    display: block;
+    width: 100%;
+    min-width: 520px;
+    height: auto;
+}
+
+.diagram-caption {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 14px;
+}
+
+/* SETUP */
+
+.setup-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.setup-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 17px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.setup-step-number {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--teal-dark);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.setup-step h3 {
+    color: var(--navy);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.setup-step p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.code-block {
+    position: relative;
+    padding: 19px;
+    border-radius: 11px;
+    background: #142b3b;
+    color: #d9eee8;
+    margin: 12px 0;
+    overflow-x: auto;
+}
+
+.code-block pre {
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre;
+}
+
+.copy-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 6px;
+    padding: 5px 9px;
+    color: white;
+    background: rgba(255,255,255,.1);
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.copy-button:hover {
+    background: rgba(255,255,255,.2);
+}
+
+/* REPOSITORY */
+
+.repository-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px;
+    background: var(--navy);
+    border-radius: 14px;
+    color: white;
+}
+
+.repository-card h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.repository-card p {
+    color: #c0d3d9;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.repository-button {
+    flex-shrink: 0;
+    background: var(--mint);
+    color: var(--navy);
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* STATUS */
+
+.status-card {
+    padding: 23px;
+    border-radius: 14px;
+    background: #fff7f2;
+    border: 1px solid #f4dfd6;
+}
+
+.status-label {
+    display: inline-block;
+    padding: 5px 10px;
+    background: #ffe4d9;
+    color: #a65a44;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.status-card h3 {
+    color: var(--navy);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.status-card p {
+    color: #78675f;
+    font-size: 12px;
+}
+
+/* TEAM */
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 13px;
+}
+
+.team-card {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: white;
+}
+
+.team-card h3 {
+    color: var(--navy);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.team-card p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.team-card a {
+    color: var(--teal-dark);
+    font-size: 11px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 70px;
+    padding: 30px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+footer strong {
+    color: var(--navy);
+    font-size: 13px;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: var(--navy);
+    color: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: .2s;
+    z-index: 50;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* TABLET */
+
+@media(max-width:1050px) {
+    .page-layout {
+        grid-template-columns: 190px minmax(0,1fr);
+        gap: 25px;
+    }
+
+    .road-stop {
+        width: 95px;
+    }
+
+    .stop-label {
+        min-width: 90px;
+        font-size: 9px;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:760px) {
+    .page-layout {
+        display: block;
+        padding: 25px 5% 60px;
+    }
+
+    .sidebar {
+        position: static;
+        margin-bottom: 25px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-nav a {
+        padding: 7px 9px;
+        font-size: 10px;
+        background: white;
+        border: 1px solid var(--border);
+    }
+
+    .sidebar-note {
+        display: none;
+    }
+
+    .hero {
+        padding: 35px 27px;
+    }
+
+    .section-body {
+        padding-left: 0;
+    }
+
+    .overview-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    /*
+      On mobile, use a vertical route instead of
+      squeezing the desktop winding road.
+    */
+
+    .road-map {
+        padding: 10px 0 10px 12px;
+    }
+
+    .road-map svg {
+        display: none;
+    }
+
+    .road-map::before {
+        content: "";
+        position: absolute;
+        left: 27px;
+        top: 15px;
+        bottom: 15px;
+        width: 30px;
+        border-radius: 20px;
+        background: #344854;
+        border-left: 3px solid #8b9c94;
+        border-right: 3px solid #8b9c94;
+    }
+
+    .road-map::after {
+        content: "";
+        position: absolute;
+        left: 40px;
+        top: 15px;
+        bottom: 15px;
+        border-left: 3px dashed #f5e8bb;
+    }
+
+    .road-stop,
+    .road-stop[class*="stop-"] {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 100%;
+        text-align: left;
+        margin-bottom: 13px;
+        z-index: 2;
+    }
+
+    .road-stop a {
+        flex-direction: row;
+        gap: 17px;
+        justify-content: flex-start;
+    }
+
+    .stop-marker {
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        margin-left: 9px;
+    }
+
+    .stop-label {
+        min-width: 0;
+        width: min(260px, calc(100% - 75px));
+        padding: 11px 14px;
+        font-size: 11px;
+        text-align: left;
+    }
+
+    .roadmap-container {
+        padding: 20px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:520px) {
+    .topbar-label {
+        display: none;
+    }
+
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid,
+    .tech-grid,
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .section-number {
+        width: 37px;
+        height: 37px;
+    }
+
+    .repository-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .roadmap-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress-track">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="#top" class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <div class="brand-name">Shunbo</div>
+                <span class="brand-subtitle">Project Documentation</span>
+            </div>
+        </a>
+        <span class="topbar-label">Technical Documentation · Project Overview</span>
+    </div>
+</header>
+
+<div class="page-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-heading">Documentation</div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+            <a href="#purpose"><span class="nav-number">01</span> Purpose</a>
+            <a href="#roadmap"><span class="nav-number">02</span> Visual Roadmap</a>
+            <a href="#audience"><span class="nav-number">03</span> Intended Users</a>
+            <a href="#features"><span class="nav-number">04</span> Features</a>
+            <a href="#technology"><span class="nav-number">05</span> Technology</a>
+            <a href="#architecture"><span class="nav-number">06</span> Architecture</a>
+            <a href="#database"><span class="nav-number">07</span> Database</a>
+            <a href="#setup"><span class="nav-number">08</span> Local Setup</a>
+            <a href="#source"><span class="nav-number">09</span> Source Code</a>
+            <a href="#status"><span class="nav-number">10</span> Project Status</a>
+            <a href="#team"><span class="nav-number">11</span> Team</a>
+        </nav>
+
+        <div class="sidebar-note">
+            <strong>Quick navigation</strong>
+            <p>Follow the visual road or use the section links to explore the documentation.</p>
+        </div>
+    </aside>
+
+    <main class="main-content" id="top">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    Software Project Documentation
+                </div>
+
+                <h1>Meet <span>Shunbo.</span></h1>
+
+                <p class="hero-description">
+                    An overview of the Shunbo project, covering its purpose,
+                    intended users, key features, technology stack, system
+                    architecture, database design, and development setup.
+                </p>
+
+                <div class="hero-tags">
+                    <span class="hero-tag">Project Overview</span>
+                    <span class="hero-tag">System Architecture</span>
+                    <span class="hero-tag">Development Guide</span>
+                    <span class="hero-tag">Technical Reference</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="overview-grid">
+            <div class="overview-card">
+                <small>Document type</small>
+                <strong>Technical Documentation</strong>
+            </div>
+            <div class="overview-card">
+                <small>Project</small>
+                <strong>Shunbo</strong>
+            </div>
+            <div class="overview-card">
+                <small>Repository</small>
+                <strong>GitHub</strong>
+            </div>
+        </div>
+
+        <!-- 01 PURPOSE -->
+        <section class="doc-section" id="purpose">
+            <div class="section-heading">
+                <div class="section-number">01</div>
+                <div>
+                    <h2>Project Purpose</h2>
+                    <p>Why the project exists and what it aims to achieve.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+                <p>
+                    Shunbo is a software project designed to provide users
+                    with a platform for accessing its core services through
+                    a structured web application.
+                </p>
+
+                <div class="content-card">
+                    <h3>Project Objective</h3>
+                    <p>
+                        The project focuses on bringing its key functionality
+                        into a unified application, with an emphasis on
+                        usability, organized information, and a maintainable
+                        software structure.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 VISUAL ROADMAP -->
+        <section class="doc-section" id="roadmap">
+            <div class="section-heading">
+                <div class="section-number">02</div>
+                <div>
+                    <h2>Visual Roadmap</h2>
+                    <p>Take the road through the project documentation.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+                <p>
+                    Explore the documentation as a journey. Start at the
+                    beginning, follow the road through each milestone, and
+                    select any stop to jump directly to that section.
+                </p>
+
+                <div class="roadmap-container">
+
+                    <div class="roadmap-header">
+                        <h3>THE SHUNBO DOCUMENTATION ROUTE</h3>
+                        <span>11 STOPS · ONE COMPLETE JOURNEY</span>
+                    </div>
+
+                    <p class="roadmap-intro">
+                        Start here and follow the numbered road markers.
+                    </p>
+
+                    <div class="road-map">
+
+                        <!-- Winding road: across the top, down, then back -->
+                        <svg viewBox="0 0 1000 460"
+                             xmlns="http://www.w3.org/2000/svg"
+                             role="img"
+                             aria-label="A winding road connecting eleven documentation milestones">
+
+                            <defs>
+                                <marker id="roadArrow"
+                                        markerWidth="8"
+                                        markerHeight="8"
+                                        refX="5"
+                                        refY="3"
+                                        orient="auto">
+                                    <path d="M0 0 L0 6 L6 3 Z"
+                                          fill="#f5e8bb"/>
+                                </marker>
+                            </defs>
+
+                            <!-- Road edges -->
+                            <path class="road-edge"
+                                  d="M80 105 H920 Q955 105 955 140 V320 Q955 355 920 355 H80"/>
+
+                            <!-- Road base -->
+                            <path class="road-base"
+                                  d="M80 105 H920 Q955 105 955 140 V320 Q955 355 920 355 H80"/>
+
+                            <!-- Road surface -->
+                            <path class="road-surface"
+                                  d="M80 105 H920 Q955 105 955 140 V320 Q955 355 920 355 H80"/>
+
+                            <!-- Lane markings -->
+                            <path class="road-marking"
+                                  d="M80 105 H920 Q955 105 955 140 V320 Q955 355 920 355 H80"/>
+
+                            <!-- Direction arrows -->
+                            <path d="M250 105 H290"
+                                  stroke="#f5e8bb"
+                                  stroke-width="3"
+                                  marker-end="url(#roadArrow)"/>
+
+                            <path d="M530 105 H570"
+                                  stroke="#f5e8bb"
+                                  stroke-width="3"
+                                  marker-end="url(#roadArrow)"/>
+
+                            <path d="M800 105 H840"
+                                  stroke="#f5e8bb"
+                                  stroke-width="3"
+                                  marker-end="url(#roadArrow)"/>
+
+                            <path d="M955 195 V235"
+                                  stroke="#f5e8bb"
+                                  stroke-width="3"
+                                  marker-end="url(#roadArrow)"/>
+
+                            <path d="M800 355 H760"
+                                  stroke="#f5e8bb"
+                                  stroke-width="3"
+                                  marker-end="url(#roadArrow)"/>
+
+                            <path d="M530 355 H490"
+                                  stroke="#f5e8bb"
+                                  stroke-width="3"
+                                  marker-end="url(#roadArrow)"/>
+
+                            <path d="M250 355 H210"
+                                  stroke="#f5e8bb"
+                                  stroke-width="3"
+                                  marker-end="url(#roadArrow)"/>
+
+                            <!-- Decorative roadside markers -->
+                            <circle cx="80" cy="105" r="7" fill="#f28b75"/>
+                            <circle cx="80" cy="355" r="7" fill="#f28b75"/>
+                        </svg>
+
+                        <!-- Stops: top route, left to right -->
+                        <div class="road-stop stop-1">
+                            <a href="#purpose" aria-label="Go to Project Purpose">
+                                <span class="stop-marker">01</span>
+                                <span class="stop-label">Project Purpose</span>
+                            </a>
+                        </div>
+
+                        <div class="road-stop stop-2">
+                            <a href="#roadmap" aria-label="Go to Visual Roadmap">
+                                <span class="stop-marker">02</span>
+                                <span class="stop-label">Visual Roadmap</span>
+                            </a>
+                        </div>
+
+                        <div class="road-stop stop-3">
+                            <a href="#audience" aria-label="Go to Intended Users">
+                                <span class="stop-marker">03</span>
+                                <span class="stop-label">Intended Users</span>
+                            </a>
+                        </div>
+
+                        <div class="road-stop stop-4">
+                            <a href="#features" aria-label="Go to Core Features">
+                                <span class="stop-marker">04</span>
+                                <span class="stop-label">Core Features</span>
+                            </a>
+                        </div>
+
+                        <div class="road-stop stop-5">
+                            <a href="#technology" aria-label="Go to Technology Stack">
+                                <span class="stop-marker">05</span>
+                                <span class="stop-label">Technology Stack</span>
+                            </a>
+                        </div>
+
+                        <div class="road-stop stop-6">
+                            <a href="#architecture" aria-label="Go to System Architecture">
+                                <span class="stop-marker">06</span>
+                                <span class="stop-label">System Architecture</span>
+                            </a>
+                        </div>
+
+                        <!-- Stops: bottom route, right to left -->
+                        <div class="road-stop stop-7">
+                            <a href="#database" aria-label="Go to Database Design">
+                                <span class="stop-marker">07</span>
+                                <span class="stop-label">Database Design</span>
+                            </a>
+                        </div>
+
+                        <div class="road-stop stop-8">
+                            <a href="#setup" aria-label="Go to Local Setup">
+                                <span class="stop-marker">08</span>
+                                <span class="stop-label">Local Setup</span>
+                            </a>
+                        </div>
+
+                        <div class="road-stop stop-9">
+                            <a href="#source" aria-label="Go to Source Code">
+                                <span class="stop-marker">09</span>
+                                <span class="stop-label">Source Code</span>
+                            </a>
+                        </div>
+
+                        <div class="road-stop stop-10">
+                            <a href="#status" aria-label="Go to Project Status">
+                                <span class="stop-marker">10</span>
+                                <span class="stop-label">Project Status</span>
+                            </a>
+                        </div>
+
+                        <div class="road-stop stop-11">
+                            <a href="#team" aria-label="Go to Project Team">
+                                <span class="stop-marker">11</span>
+                                <span class="stop-label">Project Team</span>
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <div class="roadmap-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot"></span>
+                            Documentation milestone
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-dot current"></span>
+                            Currently viewed section
+                        </div>
+
+                        <div class="legend-item">
+                            <strong>→</strong>
+                            Follow the road direction
+                        </div>
+                    </div>
+
+                    <div class="roadmap-instruction">
+                        ↗ Click any numbered stop to visit its documentation section.
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 USERS -->
+        <section class="doc-section" id="audience">
+            <div class="section-heading">
+                <div class="section-number">03</div>
+                <div>
+                    <h2>Intended Users</h2>
+                    <p>The people the application is designed to serve.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+                <div class="content-card">
+                    <h3>Target Audience</h3>
+                    <p>
+                        Shunbo is intended for users who need to access the
+                        services and functionality offered by the platform.
+                        The application's user-facing features are designed
+                        to support their interaction with the system.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 FEATURES -->
+        <section class="doc-section" id="features">
+            <div class="section-heading">
+                <div class="section-number">04</div>
+                <div>
+                    <h2>Core Features</h2>
+                    <p>An overview of the application's main capabilities.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+                <p>
+                    The following feature areas describe the main
+                    functionality represented in the project.
+                </p>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">◎</div>
+                        <h3>User Interaction</h3>
+                        <p>Provides a web interface through which users can interact with the application's services.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">▤</div>
+                        <h3>Information Management</h3>
+                        <p>Organizes application information and data through its underlying system.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">⌘</div>
+                        <h3>Application Workflow</h3>
+                        <p>Connects the user interface with the application's backend functionality.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">⚙</div>
+                        <h3>System Management</h3>
+                        <p>Uses the application's underlying components to support its operational functionality.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 TECHNOLOGY -->
+        <section class="doc-section" id="technology">
+            <div class="section-heading">
+                <div class="section-number">05</div>
+                <div>
+                    <h2>Technology Stack</h2>
+                    <p>Technologies and development tools used in the project.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h3>Backend</h3>
+                        <div class="tech-tags">
+                            <span class="tech-tag">PHP</span>
+                            <span class="tech-tag">Laravel</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <h3>Frontend</h3>
+                        <div class="tech-tags">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Bootstrap</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <h3>Database</h3>
+                        <div class="tech-tags">
+                            <span class="tech-tag">SQL</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <h3>Development Tools</h3>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Visual Studio Code</span>
+                            <span class="tech-tag">Git</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 ARCHITECTURE -->
+        <section class="doc-section" id="architecture">
+            <div class="section-heading">
+                <div class="section-number">06</div>
+                <div>
+                    <h2>System Architecture</h2>
+                    <p>A high-level view of the application's structure.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+                <p>
+                    The application uses a web-based structure in which
+                    the frontend communicates with backend functionality,
+                    which in turn interacts with the database.
+                </p>
+
+                <div class="diagram-card">
+                    <h3>High-Level Application Flow</h3>
+
+                    <svg viewBox="0 0 760 260"
+                         xmlns="http://www.w3.org/2000/svg"
+                         role="img"
+                         aria-label="High-level flow from user to frontend, backend and database">
+
+                        <defs>
+                            <marker id="arrow"
+                                    markerWidth="8"
+                                    markerHeight="8"
+                                    refX="6"
+                                    refY="3"
+                                    orient="auto">
+                                <path d="M0,0 L0,6 L7,3 z" fill="#168b83"/>
+                            </marker>
+                        </defs>
+
+                        <rect x="18" y="75" width="145" height="100" rx="12" fill="#142b3b"/>
+                        <text x="90" y="116" text-anchor="middle" fill="white" font-size="15" font-weight="bold">User</text>
+                        <text x="90" y="138" text-anchor="middle" fill="#c4d4dc" font-size="11">Interaction</text>
+
+                        <path d="M165 125 H215" stroke="#168b83" stroke-width="3" marker-end="url(#arrow)"/>
+
+                        <rect x="220" y="75" width="145" height="100" rx="12" fill="#168b83"/>
+                        <text x="292" y="116" text-anchor="middle" fill="white" font-size="15" font-weight="bold">Frontend</text>
+                        <text x="292" y="138" text-anchor="middle" fill="#e0f6ef" font-size="11">Web Interface</text>
+
+                        <path d="M367 125 H417" stroke="#168b83" stroke-width="3" marker-end="url(#arrow)"/>
+
+                        <rect x="422" y="75" width="145" height="100" rx="12" fill="#203e50"/>
+                        <text x="494" y="116" text-anchor="middle" fill="white" font-size="15" font-weight="bold">Backend</text>
+                        <text x="494" y="138" text-anchor="middle" fill="#c4d4dc" font-size="11">Application Logic</text>
+
+                        <path d="M569 125 H619" stroke="#168b83" stroke-width="3" marker-end="url(#arrow)"/>
+
+                        <rect x="624" y="75" width="120" height="100" rx="12" fill="#f28b75"/>
+                        <text x="684" y="116" text-anchor="middle" fill="#142b3b" font-size="14" font-weight="bold">Database</text>
+                        <text x="684" y="138" text-anchor="middle" fill="#493c38" font-size="11">SQL</text>
+
+                        <text x="380" y="220" text-anchor="middle" fill="#71808c" font-size="11">
+                            High-level conceptual representation
+                        </text>
+                    </svg>
+
+                    <p class="diagram-caption">
+                        Conceptual representation of the application's
+                        frontend, backend, and data flow. This is a
+                        high-level overview rather than a verified
+                        deployment diagram.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07 DATABASE -->
+        <section class="doc-section" id="database">
+            <div class="section-heading">
+                <div class="section-number">07</div>
+                <div>
+                    <h2>Database Design</h2>
+                    <p>How application data is organized and managed.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+                <div class="content-card">
+                    <h3>Database Overview</h3>
+                    <p>
+                        The project uses an SQL-based database to store
+                        and manage application information. The backend
+                        interacts with the database to support the
+                        application's operations.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3>Data Model</h3>
+                    <p>
+                        The database design should be interpreted alongside
+                        the project's actual database schema. The
+                        documentation's conceptual representation does
+                        not independently verify every table, column,
+                        or relationship in the implementation.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 08 SETUP -->
+        <section class="doc-section" id="setup">
+            <div class="section-heading">
+                <div class="section-number">08</div>
+                <div>
+                    <h2>Local Development Setup</h2>
+                    <p>Steps for preparing the project in a local environment.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+                <div class="setup-list">
+
+                    <div class="setup-step">
+                        <div class="setup-step-number">1</div>
+                        <div>
+                            <h3>Install the required tools</h3>
+                            <p>
+                                Prepare PHP, Composer, a local web server,
+                                an SQL database, and Git as required by
+                                the project environment.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="setup-step">
+                        <div class="setup-step-number">2</div>
+                        <div>
+                            <h3>Clone the repository</h3>
+                            <p>Open a terminal in your local web server's document directory.</p>
+
+                            <div class="code-block">
+                                <button class="copy-button" onclick="copyCode(this)">Copy</button>
+                                <pre>git clone https://github.com/Parasite-231/HandyMan.git</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setup-step">
+                        <div class="setup-step-number">3</div>
+                        <div>
+                            <h3>Navigate to the project directory</h3>
+
+                            <div class="code-block">
+                                <button class="copy-button" onclick="copyCode(this)">Copy</button>
+                                <pre>cd HandyMan</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setup-step">
+                        <div class="setup-step-number">4</div>
+                        <div>
+                            <h3>Install project dependencies</h3>
+                            <p>For a Laravel application, install the dependencies using Composer.</p>
+
+                            <div class="code-block">
+                                <button class="copy-button" onclick="copyCode(this)">Copy</button>
+                                <pre>composer install</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setup-step">
+                        <div class="setup-step-number">5</div>
+                        <div>
+                            <h3>Configure the environment</h3>
+                            <p>
+                                Configure the environment variables and
+                                database connection according to the
+                                project's actual configuration.
+                            </p>
+
+                            <div class="code-block">
+                                <button class="copy-button" onclick="copyCode(this)">Copy</button>
+                                <pre>cp .env.example .env</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setup-step">
+                        <div class="setup-step-number">6</div>
+                        <div>
+                            <h3>Generate the application key</h3>
+
+                            <div class="code-block">
+                                <button class="copy-button" onclick="copyCode(this)">Copy</button>
+                                <pre>php artisan key:generate</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="content-card" style="margin-top:17px;">
+                    <h3>Setup note</h3>
+                    <p>
+                        Database creation, migrations, external service
+                        configuration, and application startup depend
+                        on the actual repository configuration. Check
+                        the project files before running additional
+                        commands.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 09 SOURCE -->
+        <section class="doc-section" id="source">
+            <div class="section-heading">
+                <div class="section-number">09</div>
+                <div>
+                    <h2>Source Code</h2>
+                    <p>Access the project repository and implementation.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+                <div class="repository-card">
+                    <div>
+                        <h3>Shunbo / HandyMan Repository</h3>
+                        <p>github.com/Parasite-231/HandyMan</p>
+                    </div>
+
+                    <a class="repository-button"
+                       href="https://github.com/Parasite-231/HandyMan.git"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Repository ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10 STATUS -->
+        <section class="doc-section" id="status">
+            <div class="section-heading">
+                <div class="section-number">10</div>
+                <div>
+                    <h2>Project Status & Future Scope</h2>
+                    <p>Current project information and possible extensions.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+                <div class="status-card">
+                    <span class="status-label">Project Notes</span>
+                    <h3>Implementation and Future Development</h3>
+                    <p>
+                        Further development can focus on improving the
+                        existing application, refining its user experience,
+                        and extending its functionality. Any future
+                        integrations or enhancements should be evaluated
+                        against the project's actual requirements.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11 TEAM -->
+        <section class="doc-section" id="team">
+            <div class="section-heading">
+                <div class="section-number">11</div>
+                <div>
+                    <h2>Project Team</h2>
+                    <p>Project contributors and contact information.</p>
+                </div>
+            </div>
+
+            <div class="section-body">
+                <div class="team-grid">
+                    <div class="team-card">
+                        <h3>Project Contributor</h3>
+                        <p>Shunbo Project</p>
+                    </div>
+
+                    <div class="team-card">
+                        <h3>Project Repository</h3>
+                        <p>Source code and project information</p>
+                        <a href="https://github.com/Parasite-231/HandyMan.git"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            GitHub Repository ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <strong>Shunbo · Project Documentation</strong>
+            <p>Technical overview, architecture, and development reference.</p>
+        </footer>
+
+    </main>
+</div>
+
+<a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top">↑</a>
+
+<script>
+    // Reading progress
+    const progressBar = document.getElementById("progressBar");
+    const backToTop = document.getElementById("backToTop");
+
+    function updatePageProgress() {
+        const scrollableHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = scrollableHeight > 0
+            ? (window.scrollY / scrollableHeight) * 100
+            : 0;
+
+        progressBar.style.width = progress + "%";
+
+        backToTop.classList.toggle("visible", window.scrollY > 400);
+    }
+
+    window.addEventListener("scroll", updatePageProgress);
+    updatePageProgress();
+
+
+    // Copy code blocks
+    function copyCode(button) {
+        const code = button.parentElement.querySelector("pre").innerText;
+
+        if (!navigator.clipboard) {
+            button.textContent = "Unavailable";
+            return;
+        }
+
+        navigator.clipboard.writeText(code).then(() => {
+            button.textContent = "Copied!";
+
+            setTimeout(() => {
+                button.textContent = "Copy";
+            }, 1500);
+        }).catch(() => {
+            button.textContent = "Failed";
+
+            setTimeout(() => {
+                button.textContent = "Copy";
+            }, 1500);
+        });
+    }
+
+
+    // Highlight current section in sidebar and roadmap
+    const sections = document.querySelectorAll(".doc-section");
+    const sidebarLinks = document.querySelectorAll(".sidebar-nav a");
+    const roadmapStops = document.querySelectorAll(".road-stop");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            const currentId = entry.target.id;
+
+            sidebarLinks.forEach(link => {
+                const active =
+                    link.getAttribute("href") === "#" + currentId;
+
+                link.classList.toggle("active", active);
+            });
+
+            roadmapStops.forEach(stop => {
+                const link = stop.querySelector("a");
+
+                const active =
+                    link.getAttribute("href") === "#" + currentId;
+
+                stop.classList.toggle("active", active);
+            });
+        });
+    }, {
+        rootMargin: "-20% 0px -65% 0px",
+        threshold: 0
+    });
+
+    sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
